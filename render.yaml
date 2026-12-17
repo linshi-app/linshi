@@ -1,0 +1,20 @@
+# Render 一键部署蓝图（免费 Web 服务）
+# 用法：把整个项目推到 GitHub，然后在 Render 新建 "Blueprint" 仓库，
+# Render 会自动读取本文件创建服务。DATABASE_URL 需在 Neon 建好库后手动填。
+services:
+  - type: web
+    name: linshi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: LINSHI_SUB
+        value: "0"            # 免费阶段；办好执照+微信支付后改 1
+      - key: LINSHI_SECRET
+        generateValue: true   # Render 自动生成随机密钥
+      - key: DATABASE_URL
+        sync: false           # 部署后到 Neon 复制连接串粘贴到这里

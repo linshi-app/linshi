@@ -1,0 +1,16 @@
+{
+  "name": "linshi-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "邻拾 · 邻里闲置免费领 · 后端(Node+Postgres) + 手机端网页",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.11.3"
+  }
+}
