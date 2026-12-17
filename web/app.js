@@ -58,7 +58,8 @@
   }
   async function boot() {
     try {
-      const r = await fetch("/healthz", { method: "GET" });
+      let r = await fetch("/api/healthz", { method: "GET" });
+      if (!r.ok) r = await fetch("/healthz", { method: "GET" });
       if (r.ok) MODE = "live";
     } catch (e) { MODE = "demo"; }
     if (MODE === "live") await loadLive();
